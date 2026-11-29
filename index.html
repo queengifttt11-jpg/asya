@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+>
+
+<title>untuk galih dibaca ya</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+>
+
+<link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+    crossorigin
+>
+
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+    rel="stylesheet"
+>
+
+
+<!-- PRELOAD FOTO TERAKHIR -->
+<link
+    rel="preload"
+    as="image"
+    href="foto5.jpg"
+>
+
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+}
+
+
+body{
+
+    font-family:
+        'Patrick Hand',
+        cursive;
+
+    background:#eeeeeb;
+
+}
+
+
+/* =====================================================
+   APP
+===================================================== */
+
+#app{
+
+    position:relative;
+
+    width:100vw;
+    height:100vh;
+
+    overflow:hidden;
+
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateX(25px);
+
+    transition:
+        opacity .6s ease,
+        transform .6s ease,
+        visibility .6s;
+
+    scrollbar-width:none;
+
+}
+
+
+.page::-webkit-scrollbar{
+
+    display:none;
+
+}
+
+
+.page.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateX(0);
+
+}
+
+
+/* =====================================================
+   PAGE 1
+===================================================== */
+
+#page1{
+
+    min-height:100%;
+
+    background:#eeeeeb;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:
+        25px
+        20px
+        45px;
+
+}
+
+
+.intro-title{
+
+    color:#151515;
+
+    font-size:
+        clamp(
+            29px,
+            8vw,
+            38px
+        );
+
+    line-height:1;
+
+    margin-bottom:
+        clamp(
+            22px,
+            6vw,
+            32px
+        );
+
+}
+
+
+/* =====================================================
+   ENVELOPE
+===================================================== */
+
+.envelope-container{
+
+    position:relative;
+
+    width:
+        clamp(
+            210px,
+            62vw,
+            260px
+        );
+
+    height:
+        clamp(
+            140px,
+            42vw,
+            170px
+        );
+
+    cursor:pointer;
+
+    margin-bottom:
+        clamp(
+            24px,
+            7vw,
+            40px
+        );
+
+    animation:
+        envelopeFloat
+        2.2s
+        ease-in-out
+        infinite;
+
+}
+
+
+@keyframes envelopeFloat{
+
+    0%,
+    100%{
+
+        transform:
+            translateY(0);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-7px);
+
+    }
+
+}
+
+
+.envelope{
+
+    position:absolute;
+
+    left:0;
+    bottom:0;
+
+    width:100%;
+    height:90%;
+
+    background:#ef6872;
+
+    border-radius:9px;
+
+    overflow:hidden;
+
+}
+
+
+.envelope::before,
+.envelope::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:0;
+
+    width:0;
+    height:0;
+
+    border-top:
+        calc(
+            clamp(
+                140px,
+                42vw,
+                170px
+            ) * .45
+        )
+        solid
+        transparent;
+
+    z-index:3;
+
+}
+
+
+.envelope::before{
+
+    left:0;
+
+    border-right:
+        calc(
+            clamp(
+                210px,
+                62vw,
+                260px
+            ) / 2
+        )
+        solid
+        #e85d68;
+
+}
+
+
+.envelope::after{
+
+    right:0;
+
+    border-left:
+        calc(
+            clamp(
+                210px,
+                62vw,
+                260px
+            ) / 2
+        )
+        solid
+        #e85d68;
+
+}
+
+
+.envelope-flap{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:0;
+    height:0;
+
+    border-left:
+        calc(
+            clamp(
+                210px,
+                62vw,
+                260px
+            ) / 2
+        )
+        solid
+        transparent;
+
+    border-right:
+        calc(
+            clamp(
+                210px,
+                62vw,
+                260px
+            ) / 2
+        )
+        solid
+        transparent;
+
+    border-top:
+        calc(
+            clamp(
+                140px,
+                42vw,
+                170px
+            ) * .46
+        )
+        solid
+        #f17c85;
+
+    z-index:6;
+
+    transform-origin:top center;
+
+    transition:
+        transform .8s ease;
+
+}
+
+
+.envelope-heart{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:
+        translate(
+            -50%,
+            -5%
+        );
+
+    z-index:10;
+
+    color:#ed1c24;
+
+    font-family:Arial, sans-serif;
+
+    font-size:
+        clamp(
+            36px,
+            11vw,
+            48px
+        );
+
+}
+
+
+.envelope-container.open
+.envelope-flap{
+
+    transform:
+        rotateX(180deg);
+
+}
+
+
+.email-hint{
+
+    color:#151515;
+
+    font-size:
+        clamp(
+            25px,
+            7.5vw,
+            33px
+        );
+
+    line-height:1.1;
+
+}
+
+
+/* =====================================================
+   PAGE 2
+===================================================== */
+
+#page2{
+
+    width:100%;
+    height:100%;
+
+    background:#eeeeeb;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:
+        clamp(
+            18px,
+            5vw,
+            45px
+        );
+
+}
+
+
+.email-card{
+
+    width:
+        min(
+            90vw,
+            850px
+        );
+
+    min-height:
+        min(
+            58vh,
+            470px
+        );
+
+    background:#ed1c27;
+
+    border-radius:
+        clamp(
+            16px,
+            4vw,
+            25px
+        );
+
+    color:white;
+
+    padding:
+        clamp(
+            28px,
+            7vw,
+            45px
+        )
+        clamp(
+            25px,
+            7vw,
+            45px
+        );
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    box-shadow:
+        0 8px 25px
+        rgba(
+            0,
+            0,
+            0,
+            .08
+        );
+
+    transform:
+        rotate(-1deg);
+
+}
+
+
+.email-label{
+
+    display:block;
+
+    font-size:
+        clamp(
+            18px,
+            5vw,
+            24px
+        );
+
+    line-height:1;
+
+    margin-bottom:2px;
+
+}
+
+
+.email-value{
+
+    display:block;
+
+    font-size:
+        clamp(
+            18px,
+            5vw,
+            24px
+        );
+
+    line-height:1.1;
+
+    margin-bottom:6px;
+
+    overflow-wrap:anywhere;
+
+}
+
+
+.email-message-label{
+
+    margin-top:
+        clamp(
+            22px,
+            6vw,
+            35px
+        );
+
+    margin-bottom:10px;
+
+    font-size:
+        clamp(
+            18px,
+            5vw,
+            24px
+        );
+
+}
+
+
+.email-message{
+
+    font-size:
+        clamp(
+            18px,
+            5vw,
+            24px
+        );
+
+    line-height:1.3;
+
+    margin-bottom:
+        clamp(
+            40px,
+            10vw,
+            75px
+        );
+
+}
+
+
+.attachment{
+
+    display:block;
+
+    margin:auto;
+
+    border:none;
+
+    background:none;
+
+    color:white;
+
+    font-family:
+        'Patrick Hand',
+        cursive;
+
+    font-size:
+        clamp(
+            18px,
+            5vw,
+            24px
+        );
+
+    text-decoration:underline;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+
+.attachment:hover{
+
+    transform:
+        scale(1.05);
+
+}
+
+
+.attachment:active{
+
+    transform:
+        scale(.92);
+
+}
+
+
+/* =====================================================
+   PAGE 3 — UCAPAN
+===================================================== */
+
+#page3{
+
+    width:100%;
+
+    min-height:100%;
+
+    background:#ed1c24;
+
+    color:white;
+
+    padding-bottom:60px;
+
+}
+
+
+.bunting{
+
+    position:relative;
+
+    width:100%;
+
+    height:
+        clamp(
+            45px,
+            12vw,
+            65px
+        );
+
+    display:flex;
+
+    justify-content:center;
+
+    overflow:hidden;
+
+}
+
+
+.bunting-line{
+
+    position:absolute;
+
+    top:10px;
+    left:-5%;
+
+    width:110%;
+
+    height:2px;
+
+    background:#f5e8d0;
+
+}
+
+
+.flag{
+
+    width:0;
+    height:0;
+
+    border-left:
+        clamp(
+            12px,
+            4vw,
+            18px
+        )
+        solid
+        transparent;
+
+    border-right:
+        clamp(
+            12px,
+            4vw,
+            18px
+        )
+        solid
+        transparent;
+
+    border-top:
+        clamp(
+            23px,
+            7vw,
+            34px
+        )
+        solid
+        #eee1c6;
+
+}
+
+
+.flag:nth-child(2n){
+
+    border-top-color:#2fa9ae;
+
+}
+
+
+.flag:nth-child(3n){
+
+    border-top-color:#f0dcb9;
+
+}
+
+
+.flag:nth-child(4n){
+
+    border-top-color:#d74e56;
+
+}
+
+
+/* =====================================================
+   BIRTHDAY CONTENT
+===================================================== */
+
+.birthday-content{
+
+    width:100%;
+
+    max-width:900px;
+
+    margin:auto;
+
+    padding:
+        15px
+        clamp(
+            20px,
+            6vw,
+            40px
+        )
+        50px;
+
+}
+
+
+.birthday-message{
+
+    color:white;
+
+    font-size:
+        clamp(
+            17px,
+            4.8vw,
+            20px
+        );
+
+    line-height:1.38;
+
+}
+
+
+.birthday-message p{
+
+    margin-bottom:20px;
+
+}
+
+
+/* =====================================================
+   NEXT BUTTON
+===================================================== */
+
+.next-btn{
+
+    display:block;
+
+    margin:
+        42px
+        auto
+        10px;
+
+    padding:
+        9px
+        27px;
+
+    border:
+        2px
+        solid
+        white;
+
+    border-radius:30px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .12
+        );
+
+    color:white;
+
+    font-family:
+        'Patrick Hand',
+        cursive;
+
+    font-size:
+        clamp(
+            18px,
+            5vw,
+            21px
+        );
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+
+.next-btn:active{
+
+    transform:
+        scale(.9);
+
+}
+
+
+.next-btn:hover{
+
+    background:white;
+
+    color:#ed1c24;
+
+}
+
+
+/* =====================================================
+   PAGE 4 — FOTO PANJANG
+===================================================== */
+
+#page4{
+
+    width:100%;
+
+    min-height:100%;
+
+    background:#ed1c24;
+
+    color:white;
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+    padding:
+        30px
+        15px
+        60px;
+
+}
+
+
+.final-content{
+
+    width:100%;
+
+    max-width:500px;
+
+    margin:0 auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+
+/* =====================================================
+   FOTO
+   PENTING:
+   TIDAK ADA HEIGHT TETAP
+   TIDAK ADA OBJECT-FIT:COVER
+===================================================== */
+
+.final-photo-wrapper{
+
+    width:
+        min(
+            100%,
+            420px
+        );
+
+    height:auto;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    background:#f5e8d0;
+
+    box-shadow:
+        0
+        12px
+        35px
+        rgba(
+            0,
+            0,
+            0,
+            .20
+        );
+
+    position:relative;
+
+    animation:
+        finalPhotoAppear
+        .8s
+        ease;
+
+}
+
+
+@keyframes finalPhotoAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(12px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/*
+   FOTO MENGIKUTI UKURAN ASLINYA
+*/
+
+.final-photo{
+
+    display:block;
+
+    width:100%;
+
+    height:auto;
+
+    max-width:100%;
+
+    object-fit:contain;
+
+    object-position:center;
+
+}
+
+
+/* =====================================================
+   FINAL CAPTION
+===================================================== */
+
+.final-caption{
+
+    color:white;
+
+    font-size:
+        clamp(
+            22px,
+            6vw,
+            28px
+        );
+
+    line-height:1.2;
+
+    margin:
+        25px
+        0
+        20px;
+
+}
+
+
+/* =====================================================
+   REPLAY
+===================================================== */
+
+.replay-btn{
+
+    display:block;
+
+    margin:auto;
+
+    padding:
+        9px
+        27px;
+
+    border:
+        2px
+        solid
+        white;
+
+    border-radius:30px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .12
+        );
+
+    color:white;
+
+    font-family:
+        'Patrick Hand',
+        cursive;
+
+    font-size:
+        clamp(
+            18px,
+            5vw,
+            21px
+        );
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+
+.replay-btn:active{
+
+    transform:
+        scale(.9);
+
+}
+
+
+.replay-btn:hover{
+
+    background:white;
+
+    color:#ed1c24;
+
+}
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+.music-button{
+
+    position:fixed;
+
+    right:14px;
+    bottom:14px;
+
+    z-index:100;
+
+    width:44px;
+    height:44px;
+
+    border-radius:50%;
+
+    border:
+        2px
+        solid
+        rgba(
+            255,
+            255,
+            255,
+            .8
+        );
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            .16
+        );
+
+    color:white;
+
+    font-size:19px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    cursor:pointer;
+
+}
+
+
+/* =====================================================
+   HEART
+===================================================== */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-30px;
+
+    z-index:2;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            .55
+        );
+
+    pointer-events:none;
+
+    animation:
+        heartFloat
+        linear
+        forwards;
+
+}
+
+
+@keyframes heartFloat{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+            translateY(0);
+
+    }
+
+    15%{
+
+        opacity:.6;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+            translateY(-110vh)
+            rotate(30deg);
+
+    }
+
+}
+
+
+/* =====================================================
+   DESKTOP
+===================================================== */
+
+@media (min-width:700px){
+
+    .email-card{
+
+        width:
+            min(
+                80vw,
+                850px
+            );
+
+    }
+
+
+    .birthday-message{
+
+        max-width:750px;
+
+        margin-left:auto;
+        margin-right:auto;
+
+    }
+
+
+    .final-photo-wrapper{
+
+        width:420px;
+
+    }
+
+}
+
+
+/* =====================================================
+   HP KECIL
+===================================================== */
+
+@media (max-width:390px){
+
+    #page4{
+
+        padding:
+            25px
+            12px
+            50px;
+
+    }
+
+
+    .final-photo-wrapper{
+
+        width:100%;
+
+        max-width:360px;
+
+        border-radius:15px;
+
+    }
+
+}
+
+
+/* =====================================================
+   HP PENDEK
+===================================================== */
+
+@media (max-height:650px){
+
+    #page1{
+
+        padding-top:15px;
+
+        padding-bottom:25px;
+
+    }
+
+
+    .intro-title{
+
+        margin-bottom:15px;
+
+    }
+
+
+    .envelope-container{
+
+        transform:scale(.78);
+
+        margin-bottom:0;
+
+    }
+
+
+    .email-hint{
+
+        font-size:24px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div id="app">
+
+
+<!-- =====================================================
+     PAGE 1
+===================================================== -->
+
+<section
+    id="page1"
+    class="page active"
+>
+
+
+    <h1 class="intro-title">
+
+        Hey, galih edsa pratama
+
+    </h1>
+
+
+    <div
+        class="envelope-container"
+        id="envelope"
+        onclick="openEnvelope()"
+    >
+
+        <div class="envelope">
+
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-heart">
+
+                ♥
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="email-hint">
+
+        ada pesan terakhir dari nayla!
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 2
+===================================================== -->
+
+<section
+    id="page2"
+    class="page"
+>
+
+
+    <div class="email-card">
+
+
+        <span class="email-label">
+
+            From:
+
+        </span>
+
+
+        <span class="email-value">
+
+            asya naila dzakiyah sakhi
+
+        </span>
+
+
+        <span class="email-label">
+
+            To:
+
+        </span>
+
+
+        <span class="email-value">
+
+            galih edsa pratama
+
+        </span>
+
+
+        <div class="email-message-label">
+
+            Message:
+
+        </div>
+
+
+        <div class="email-message">
+
+            pesan terakhir!♡
+
+        </div>
+
+
+        <button
+            class="attachment"
+            onclick="openBirthday()"
+        >
+
+            open
+
+        </button>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 3
+===================================================== -->
+
+<section
+    id="page3"
+    class="page"
+>
+
+
+    <div class="bunting">
+
+        <div class="bunting-line"></div>
+
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+        <div class="flag"></div>
+
+    </div>
+
+
+    <div class="birthday-content">
+
+
+        <div class="birthday-message">
+
+
+            <p>
+                halo, galih edsa pratama
+            </p>
+
+
+            <p>
+                kamu apa kabar?, mungkin pas kamu bukak link ini pas kita udh ga saling ngasih kabar dan gk komunikasi lagi.
+                disini nay mau ngomong sesuatu untuk galih. maaf beribu maaf dari nay untuk galih ya krna udah memilih untuk menjauh krna disini nay sudah tau semua nya dan sadar setelah melihat chet galih yg ini ke mantan galih, rasanya sakit banget ngeliat chat itu.
+            </p>
+
+
+            <p>
+                aku udh cape banget pura pura baik baik aja nyimpan semuanya pdhl aku udh tau tpi aku memilih untuk mendam sendiri biar kita gk berantem tpi kaya nya yg kali ini aku benar benar gabisa lagi aku gk tahan.
+            </p>
+
+
+            <p>
+                ternyata firasat aku ga pernah salah, kamu emang belum bener-bener selesai sama dia. makanya sekeras apa pun aku berusaha, aku tetap gabakal pernah jadi pilihan utama kamu, ada banyak cara seseorang menipu pasangannya dan yang paling kotor adalah berpura pura mencintai padahal cintanya habis dimasalalu.
+            </p>
+
+
+            <p>
+                aku harap kamu ngerti kalau keputusan ini bukan karena aku benci atau pengen ngejauhin kamu aku sayang sm kamu, tp sejauh yang aku liat sekarang, lebih baik kamu lanjutin hidup kamu tanpa melibatkan aku kalo kita udah ga deket aku ga perlu buang buang waktu buat seseorang yg katanya cuman “bercanda” perasaannya ke aku…
+            </p>
+
+
+            <p>
+                kalo kamu belum benar-benar selesai sama masa lalu kamu, harusnya kamu jangan datang ke hidup aku, jangan bikin aku percaya kalo kamu serius, kalau nyatanya kamu sendiri masih sering merespon masa lalu kamu, aku datang sebagai orang baru dengan niat yang baik bukan buat jadi pelampiasan dari sesuatu yang belum kamu selesaikan, jujur aja aku cape ngerasa bingung sama sikap kamu, sedih karena perasaan aku kayak ga dihargai, kalo memang di hati kamu masih ada masa lalu kamu, seharusnya kamu selesaikan dulu sebelum mendekati orang baru, biar ga ada yang terluka lagi.
+            </p>
+
+
+            <p>
+                Kamu bawa aku sejauh ini cuma buat lihat akhirnya semua berubah pelan-pelan. aku yang awalnya yakin sama kamu, sekarang malah sering nanya ke diri sendiri sebenarnya aku ini masih dianggap atau cuma dipertahanin karena rasa gaenakan. aku udah naruh banyak perasaan, banyak usaha, bahkan bertahan di saat hubungan ini mulai ga jelas arahnya.
+            </p>
+
+
+            <p>
+                Tapi makin ke sini aku malah ngerasa sendirian di dalam hubungan yang seharusnya gk dijalanin berdua. Kalau memang dari awal akhirnya bakal kaya gini, jujur aku ga pernah nyangka. Karena aku terlalu percaya sama semua ucapan dan sikap kamu dulu.
+            </p>
+
+
+            <p>
+                aku cuma sedih, setelah dibawa sejauh ini, ternyata yang aku dapet cuma rasa bingung, kecewa, dan pertanyaan tentang sebenarnya posisi aku di hidup kamu itu apa.
+            </p>
+
+
+            <p>
+                kamu tau ga rasanya dipaksa ngelepas padahal masih mau bertahan? kamu tau ga rasanya mati-matian buat ngelupain tapi masih sayang banget? kamu tau ga rasanya pengen ikhlas tapi masih pengen sama-sama? kamu tau ga rasanya pengen kelihatan baik-baik aja tanpa kamu? maaf aku ga sekuat itu.
+            </p>
+
+
+            <p>
+                Jika ditanya kenapa bisa sesayang itu sama kamu aku akan menjawab aku jatuh cinta kepadamu disaat aku tidak ingin jatuh cinta kepada siapapun, kamu hadir disaat aku sdg mati rasa dan kmu buat aku percaya tapi setelah itu kamu hancurin lgi.
+            </p>
+
+
+            <p>
+                aku tau kok sebenernya gaperlu ngomong gini juga krn aku tau dri awal aku cuma option (pilihan) buat kamu, salahku juga kalo apa apa pake perasaan tpi bner bener yang ga pgn timbal balik lebih kok krn aku sadar posisi aku juga, dan ga logis juga dibilang marah krn kamu bilang kaya itu ke mntn kmu krna emg fakta klw kmu cuman bercanda dan perasaan kmu habis didia dan jg kita gada hubungan kan, aku heran aja kalau emang kamu bercanda dan cuman main main sma aku kenapa kamu selalu bohong kmu bilang aku orang nya ini itu pdhl kenyataan nya apa?
+            </p>
+
+
+            <p>
+                sampai kapan pun, perasaan kamu itu masih plin plan buat dia. antara kamu udah berhasil move on atau belum, tapi nyatanya aku sering liat kamu masih noleh ke belakang buat mastiin life update tentang dia.
+            </p>
+
+
+            <p>
+                yang bikin kamu sedih bukan life after break up, kan? kamu sedih waktu di mana kamu relapse. di mana kamu kira udah sembuh dan bisa lepas dari dia, yang sayangnya itu cuma perasaan denial kamu aja.
+            </p>
+
+
+            <p>
+                disini aku benar benar malu banget. kenapa? karna salah phm yg memalukan adalah mengira bahwa kita sedng dicintai, tanpa sadar ternyata dia masih terjebak dngn masalalunya dan blm benar-benar selesai sama perasaanya.
+            </p>
+
+
+            <p>
+                Kamu mengatakan bahwa kamu mencintaiku, tetapi di sisi lain kamu diam-diam menghubunginya.
+            </p>
+
+
+            <p>
+                pernah gk kamu berpikir betapa sakitnya aku ketika mengetahui hal itu? Bukan karena keberadaan wanita itu, tetapi karena saat kamu mengatakan mencintaiku ternyata ada orang lain yang kamu beri cinta juga.
+            </p>
+
+
+            <p>
+                mengapa harus seegois itu? Jika memang hatimu terbagi, mengapa tidak melepaskanku? aku juga ga akan memaksakan diri untuk tetap bersama kmu.
+            </p>
+
+
+            <p>
+                “bayangin sehancur apa rasanya, ketika lo dibuat nyaman seolah-olah di cintai, padahal selama ini lo cuma jadi tempat singgah buat seseorang yang hatinya masih menetap di masa lalunya”
+            </p>
+
+
+            <p>
+                andai dulu aku ga segampang itu ngasih hatiku untuk kamu mungkin hari ini aku ga harus hidup beriringan dengan luka dan trauma yang kamu kasih bukan karena aku nyesal udh ktmu kmu tpi krna nyesal ngebiarin diri aku kaya gini lagi.
+            </p>
+
+
+            <p>
+                catatan vidio pakai oksigen inheler pas aku ngabarin kmu trkhir kali nya itu kmu tnya kenapa kan asalkan kmu tau itu malam nya aku lgi drop bgt nangis nangis sesegukan gemetaran, badan udh panas dan ngerasa dada sesak bgt setelah liat chet’ itu.
+            </p>
+
+
+            <p>
+                udah the finally chapter nya aku menghapus dan mengakhiri niat baikku, asing lah selamanya. tidak perlu berlari, karena aku tidak mengejarmu lagi.
+            </p>
+
+
+            <p>
+                ku lepaskan semua udah aku iklasin karna emang dari awal kamu milik mantan kamu aku cuman orang asing yg baru kenal kmu dan berharap ingin mendapatkan segalanya tnpa sadar dan berkaca kalau aku ini cuman pengganggu.
+            </p>
+
+
+            <p>
+                patah hati kali ini emang kesalahan aku karena sebenarnya dari awal udah terlihat akhirannya bakal gimana. tapi aku tetap denial dan berpikir mungkin aja kali ini aku bisa menang, ternyata sama aja tetap aku yang harus menyingkir dan berusaha sembuh sendiri lagi.
+            </p>
+
+
+            <p>
+                terimakasih sudah mematahkan sampai berserakan, tidak apa aku hancur asal kamu utuh ini biar aku yg bereskan sendiri, kamu bahagia saja penuhilah keinginan mu selalu bersama dia itu.
+            </p>
+
+
+            <button
+                class="next-btn"
+                onclick="openFinalPhoto()"
+            >
+
+                Next ♡
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PAGE 4 — FOTO
+===================================================== -->
+
+<section
+    id="page4"
+    class="page"
+>
+
+
+    <div class="final-content">
+
+
+        <div class="final-photo-wrapper">
+
+
+            <img
+                src="foto1.jpg"
+                class="final-photo"
+                alt="Foto terakhir"
+                loading="eager"
+                decoding="async"
+            >
+
+
+        </div>
+
+
+        <button
+            class="replay-btn"
+            onclick="replay()"
+        >
+
+            ↻ Replay
+
+        </button>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     MUSIC
+===================================================== -->
+
+<audio
+    id="music"
+    loop
+    preload="auto"
+>
+
+    <source
+        src="music.mp3"
+        type="audio/mpeg"
+    >
+
+</audio>
+
+
+
+<!-- =====================================================
+     MUSIC BUTTON
+===================================================== -->
+
+<button
+    class="music-button"
+    id="musicButton"
+    onclick="toggleMusic()"
+>
+
+    ♪
+
+</button>
+
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const page1 =
+    document.getElementById("page1");
+
+const page2 =
+    document.getElementById("page2");
+
+const page3 =
+    document.getElementById("page3");
+
+const page4 =
+    document.getElementById("page4");
+
+
+const envelope =
+    document.getElementById("envelope");
+
+
+const music =
+    document.getElementById("music");
+
+
+const musicButton =
+    document.getElementById("musicButton");
+
+
+let musicPlaying = false;
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+function startMusic(){
+
+    music.volume = 0.55;
+
+    music.play()
+
+        .then(() => {
+
+            musicPlaying = true;
+
+            musicButton.innerHTML = "♫";
+
+        })
+
+        .catch(() => {
+
+            musicPlaying = false;
+
+        });
+
+}
+
+
+/* =====================================================
+   AUTOPLAY
+===================================================== */
+
+window.addEventListener(
+    "load",
+    () => {
+
+        startMusic();
+
+    }
+);
+
+
+/* =====================================================
+   MOBILE FALLBACK
+===================================================== */
+
+document.addEventListener(
+    "click",
+    () => {
+
+        if(!musicPlaying){
+
+            startMusic();
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+
+function toggleMusic(){
+
+    if(music.paused){
+
+        startMusic();
+
+    }
+
+    else{
+
+        music.pause();
+
+        musicPlaying = false;
+
+        musicButton.innerHTML = "♪";
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE 1 → PAGE 2
+===================================================== */
+
+function openEnvelope(){
+
+    envelope.classList.add("open");
+
+    startMusic();
+
+
+    setTimeout(
+        () => {
+
+            page1.classList.remove("active");
+
+            page2.classList.add("active");
+
+            page2.scrollTop = 0;
+
+        },
+        650
+    );
+
+}
+
+
+/* =====================================================
+   PAGE 2 → PAGE 3
+===================================================== */
+
+function openBirthday(){
+
+    page2.classList.remove("active");
+
+    page3.classList.add("active");
+
+    page3.scrollTop = 0;
+
+    startMusic();
+
+}
+
+
+/* =====================================================
+   PAGE 3 → PAGE 4
+===================================================== */
+
+function openFinalPhoto(){
+
+    page3.classList.remove("active");
+
+    page4.classList.add("active");
+
+    page4.scrollTop = 0;
+
+    startMusic();
+
+}
+
+
+/* =====================================================
+   REPLAY
+===================================================== */
+
+function replay(){
+
+    page1.classList.remove("active");
+
+    page2.classList.remove("active");
+
+    page3.classList.remove("active");
+
+    page4.classList.remove("active");
+
+
+    page2.scrollTop = 0;
+
+    page3.scrollTop = 0;
+
+    page4.scrollTop = 0;
+
+
+    envelope.classList.remove("open");
+
+
+    setTimeout(
+        () => {
+
+            page1.classList.add("active");
+
+        },
+        100
+    );
+
+
+    startMusic();
+
+}
+
+
+/* =====================================================
+   FLOATING HEART
+===================================================== */
+
+function createHeart(){
+
+    if(
+        !page3.classList.contains("active") &&
+        !page4.classList.contains("active")
+    ){
+
+        return;
+
+    }
+
+
+    const heart =
+        document.createElement("div");
+
+
+    heart.className =
+        "heart";
+
+
+    heart.innerHTML =
+        Math.random() > 0.5
+        ? "♡"
+        : "♥";
+
+
+    heart.style.left =
+        Math.random() * 100 + "%";
+
+
+    heart.style.fontSize =
+        (
+            12 +
+            Math.random() * 12
+        ) + "px";
+
+
+    heart.style.animationDuration =
+        (
+            5 +
+            Math.random() * 5
+        ) + "s";
+
+
+    document.body.appendChild(heart);
+
+
+    setTimeout(
+        () => {
+
+            heart.remove();
+
+        },
+        10000
+    );
+
+}
+
+
+setInterval(
+    createHeart,
+    1300
+);
+
+
+/* =====================================================
+   PREVENT DOUBLE TAP ZOOM
+===================================================== */
+
+let lastTouchEnd = 0;
+
+
+document.addEventListener(
+    "touchend",
+    function(event){
+
+        const now =
+            Date.now();
+
+
+        if(
+            now - lastTouchEnd <= 300
+        ){
+
+            event.preventDefault();
+
+        }
+
+
+        lastTouchEnd = now;
+
+    },
+    false
+);
+
+</script>
+
+
+</body>
+
+</html>
